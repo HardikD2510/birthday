@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Are Special 💗</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:radial-gradient(circle at top,#2b0a1f,#000);
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+.screen{
+    display:none;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:20px;
+}
+.active{display:flex;}
+button{
+    background:linear-gradient(45deg,#ff2f92,#ff6fb1);
+    border:none;
+    border-radius:30px;
+    padding:12px 30px;
+    font-size:18px;
+    color:white;
+    margin-top:25px;
+    cursor:pointer;
+}
+.glow{
+    text-shadow:0 0 10px #ff69b4,0 0 25px #ff1493;
+}
+.heart-circle{
+    width:120px;height:120px;border-radius:50%;
+    background:#ff2f92;
+    display:flex;justify-content:center;align-items:center;
+    font-size:50px;
+    box-shadow:0 0 40px #ff2f92;
+    margin-bottom:20px;
+}
+.card{
+    background:linear-gradient(135deg,#ffb6d5,#ffd6e9);
+    color:#4a0033;
+    border-radius:20px;
+    padding:25px;
+    max-width:600px;
+}
+.reveal{
+    background:rgba(255,255,255,0.08);
+    padding:14px;
+    border-radius:15px;
+    margin:10px 0;
+}
+.bar{width:80%;height:20px;background:#333;border-radius:20px;overflow:hidden;}
+.fill{height:100%;width:120%;background:linear-gradient(90deg,#ff5aa5,#ff2f92);}
+.cake{
+    width:220px;height:130px;background:#ffb347;
+    border-radius:0 0 25px 25px;position:relative;
+}
+.candles{display:flex;justify-content:center;}
+.candle{width:10px;height:30px;background:red;margin:0 8px;position:relative;}
+.flame{width:12px;height:12px;background:orange;border-radius:50%;position:absolute;top:-12px;left:-1px;}
+.cut{position:absolute;width:4px;height:130px;background:white;left:50%;}
+.heart{position:fixed;bottom:-20px;animation:float 6s linear infinite;}
+@keyframes float{from{transform:translateY(0);opacity:1}to{transform:translateY(-110vh);opacity:0}}
+.firework{position:absolute;width:6px;height:6px;border-radius:50%;animation:boom 1s ease-out infinite;}
+@keyframes boom{from{transform:scale(0);opacity:1}to{transform:scale(18);opacity:0}}
+</style>
+</head>
+
+<body>
+
+<!-- 1 -->
+<div class="screen active" id="s1">
+    <div class="heart-circle">💗</div>
+    <h1 class="glow">Hey Beautiful</h1>
+    <p>Do you even know how cute you are?</p>
+    <button onclick="go(1)">Open My Heart 💕</button>
+</div>
+
+<!-- 2 (Cuteness Meter) -->
+<div class="screen" id="s2">
+    <h2 class="glow">Measuring your cuteness…</h2>
+    <h1 style="color:#ff5aa5">120%</h1>
+    <div class="bar"><div class="fill"></div></div>
+    <p>⚠️ Too cute to handle</p>
+    <button onclick="go(2)">Next 💗</button>
+</div>
+
+<!-- 3 (Special) -->
+<div class="screen" id="s3">
+    <div class="heart-circle">🐻</div>
+    <h2 class="glow">You’ll always be special to me</h2>
+    <button onclick="go(3)">Continue 💕</button>
+</div>
+
+<!-- 4 (Just for you) -->
+<div class="screen" id="s4">
+    <div class="heart-circle">💖</div>
+    <h2 class="glow">Just for you</h2>
+    <p>Tap and feel it 💕</p>
+    <div class="reveal">You look adorable</div>
+    <div class="reveal">Your smile heals hearts</div>
+    <div class="reveal">You bring calm & warmth</div>
+    <div class="reveal">You make life sweeter</div>
+    <div class="reveal">You are truly special</div>
+    <button onclick="go(4)">Next →</button>
+</div>
+
+<!-- 5 (Note) -->
+<div class="screen" id="s5">
+    <h2 class="glow">A little note for you</h2>
+    <div class="card">
+        You have this rare way of making everything feel lighter and better.
+        Being around you feels peaceful, warm, and comforting.
+        You don’t try to impress — you just be yourself, and that’s what makes
+        you so beautiful 💕
+    </div>
+    <button onclick="go(5)">One last surprise →</button>
+</div>
+
+<!-- 6 -->
+<div class="screen" id="s6">
+    <h1 class="glow">Hii Ashu 💖</h1>
+    <p>I have something special for you</p>
+    <button onclick="go(6)">Next →</button>
+</div>
+
+<!-- 7 -->
+<div class="screen" id="s7">
+    <div class="candles">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+    </div>
+    <div class="cake"></div>
+    <button onclick="blow()">Blow Candles 🕯️</button>
+</div>
+
+<!-- 8 -->
+<div class="screen" id="s8">
+    <div class="cake"><div class="cut"></div></div>
+    <button onclick="final()">Cut Cake 🍰</button>
+</div>
+
+<!-- 9 FINAL -->
+<div class="screen" id="s9">
+    <h1 class="glow">🎉 HAPPY BIRTHDAY DEAR ASHUUUUUUUUUUU 💗😘 🎉</h1>
+    <p style="max-width:900px;line-height:1.6">
+        Today is not just your birthday, it’s the day the most beautiful soul came into this world 💖.  
+            Ashu, you mean more to me than I can ever explain in words. You are not just a part of my life, 
+            you are the reason my life feels complete, meaningful, and full of happiness 🌸.  
+
+            Before you came into my life, I never knew how much a single person could change someone so deeply. 
+            You made me better, calmer, stronger, and kinder. You turned me into a good person without even trying, 
+            just by being you 💕. Your smile gives me peace, your words give me strength, and your presence makes 
+            everything feel right ✨.  
+
+            You taught me the meaning of love, care, patience, and understanding. With you, I learned how beautiful 
+            life can be when shared with someone special 💗. No matter what life brings, I promise to always stand 
+            by you, support you, and care for you with all my heart 💝.  
+
+            On your special day, I wish you endless happiness, success, health, and all the love your heart can hold 🌷.  
+            May all your dreams come true, and may your life always be filled with smiles, laughter, and peace 🎀.  
+
+            Once again, Happy Birthday Ashu 💕  
+            Thank you for changing my life and making me who I am today 💖✨
+    </p>
+</div>
+
+<script>
+function go(n){
+    document.getElementById("s"+n).classList.remove("active");
+    document.getElementById("s"+(n+1)).classList.add("active");
+}
+function blow(){
+    document.querySelectorAll(".flame").forEach(f=>f.style.display="none");
+    setTimeout(()=>go(7),700);
+}
+function final(){
+    go(8);
+    setInterval(()=>{
+        const f=document.createElement("div");
+        f.className="firework";
+        f.style.left=Math.random()*innerWidth+"px";
+        f.style.top=Math.random()*innerHeight+"px";
+        f.style.background=`hsl(${Math.random()*360},100%,60%)`;
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1000);
+    },200);
+}
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💗";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},400);
+</script>
+
+</body>
+</html>
